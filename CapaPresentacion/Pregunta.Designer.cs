@@ -29,19 +29,19 @@
         private void InitializeComponent()
         {
             this.panel2 = new System.Windows.Forms.Panel();
-            this.panel4 = new System.Windows.Forms.Panel();
+            this.panelRespuesta = new System.Windows.Forms.Panel();
             this.label1 = new System.Windows.Forms.Label();
             this.lblHorario = new System.Windows.Forms.Label();
+            this.panel1 = new System.Windows.Forms.Panel();
             this.lblSubestacion = new System.Windows.Forms.Label();
             this.cmbSubestacion = new System.Windows.Forms.ComboBox();
-            this.panel1 = new System.Windows.Forms.Panel();
             this.panel5 = new System.Windows.Forms.Panel();
             this.pictureBox3 = new System.Windows.Forms.PictureBox();
             this.pictureBox4 = new System.Windows.Forms.PictureBox();
             this.label2 = new System.Windows.Forms.Label();
             this.panel3 = new System.Windows.Forms.Panel();
             this.panel2.SuspendLayout();
-            this.panel4.SuspendLayout();
+            this.panelRespuesta.SuspendLayout();
             this.panel5.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).BeginInit();
@@ -50,7 +50,7 @@
             // panel2
             // 
             this.panel2.BackColor = System.Drawing.Color.White;
-            this.panel2.Controls.Add(this.panel4);
+            this.panel2.Controls.Add(this.panelRespuesta);
             this.panel2.Controls.Add(this.panel1);
             this.panel2.Controls.Add(this.lblSubestacion);
             this.panel2.Controls.Add(this.cmbSubestacion);
@@ -59,14 +59,14 @@
             this.panel2.Size = new System.Drawing.Size(498, 260);
             this.panel2.TabIndex = 9;
             // 
-            // panel4
+            // panelRespuesta
             // 
-            this.panel4.Controls.Add(this.label1);
-            this.panel4.Controls.Add(this.lblHorario);
-            this.panel4.Location = new System.Drawing.Point(114, 103);
-            this.panel4.Name = "panel4";
-            this.panel4.Size = new System.Drawing.Size(263, 139);
-            this.panel4.TabIndex = 4;
+            this.panelRespuesta.Controls.Add(this.label1);
+            this.panelRespuesta.Controls.Add(this.lblHorario);
+            this.panelRespuesta.Location = new System.Drawing.Point(114, 103);
+            this.panelRespuesta.Name = "panelRespuesta";
+            this.panelRespuesta.Size = new System.Drawing.Size(263, 139);
+            this.panelRespuesta.TabIndex = 4;
             // 
             // label1
             // 
@@ -83,11 +83,20 @@
             this.lblHorario.AutoSize = true;
             this.lblHorario.BackColor = System.Drawing.Color.Transparent;
             this.lblHorario.Font = new System.Drawing.Font("Microsoft Sans Serif", 72F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblHorario.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(38)))), ((int)(((byte)(107)))));
             this.lblHorario.Location = new System.Drawing.Point(73, 31);
             this.lblHorario.Name = "lblHorario";
             this.lblHorario.Size = new System.Drawing.Size(116, 108);
             this.lblHorario.TabIndex = 3;
             this.lblHorario.Text = "si";
+            // 
+            // panel1
+            // 
+            this.panel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(199)))), ((int)(((byte)(9)))));
+            this.panel1.Location = new System.Drawing.Point(470, 3);
+            this.panel1.Name = "panel1";
+            this.panel1.Size = new System.Drawing.Size(55, 260);
+            this.panel1.TabIndex = 7;
             // 
             // lblSubestacion
             // 
@@ -107,14 +116,6 @@
             this.cmbSubestacion.Size = new System.Drawing.Size(308, 21);
             this.cmbSubestacion.TabIndex = 0;
             this.cmbSubestacion.SelectedIndexChanged += new System.EventHandler(this.cmbSubestacion_SelectedIndexChanged);
-            // 
-            // panel1
-            // 
-            this.panel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(199)))), ((int)(((byte)(9)))));
-            this.panel1.Location = new System.Drawing.Point(470, 3);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(55, 260);
-            this.panel1.TabIndex = 7;
             // 
             // panel5
             // 
@@ -181,8 +182,8 @@
             this.Load += new System.EventHandler(this.Pregunta_Load);
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
-            this.panel4.ResumeLayout(false);
-            this.panel4.PerformLayout();
+            this.panelRespuesta.ResumeLayout(false);
+            this.panelRespuesta.PerformLayout();
             this.panel5.ResumeLayout(false);
             this.panel5.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).EndInit();
@@ -203,7 +204,7 @@
         private System.Windows.Forms.PictureBox pictureBox4;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Panel panel3;
-        private System.Windows.Forms.Panel panel4;
+        private System.Windows.Forms.Panel panelRespuesta;
         private System.Windows.Forms.Label label1;
     }
 }
