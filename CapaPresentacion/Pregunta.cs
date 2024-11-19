@@ -24,6 +24,7 @@ namespace CapaPresentacion
 
         private void Pregunta_Load(object sender, EventArgs e)
         {
+            panelRespuesta.Visible = false;
             try
             {
                 // Establecer conexión con el servidor al cargar el formulario
@@ -60,9 +61,10 @@ namespace CapaPresentacion
                     // Consultar el horario de la subestación seleccionada
                     string mensaje = "idPregunta:" + subestacion.ToString();
                     string respuesta = EnviarMensaje(mensaje);
-
-                    if(respuesta == "Si")
+                    panelRespuesta.Visible = true;
+                    if (respuesta == "Si")
                     {
+                        
                         lblHorario.Text = "Si";
                     }
                     else
