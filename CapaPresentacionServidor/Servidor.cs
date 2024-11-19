@@ -50,7 +50,7 @@ namespace CapaPresentacionServidor
                     }
 
                     // Actualizar el ListBox en el hilo principal
-                    ActualizarListaClientes("Conectado: " + cliente.Client.RemoteEndPoint.ToString());
+                    ActualizarListaClientes(" Cliente Conectado: " + cliente.Client.RemoteEndPoint.ToString());
 
                     Thread clienteHilo = new Thread(new ParameterizedThreadStart(ManejarCliente))
                     {
@@ -106,7 +106,7 @@ namespace CapaPresentacionServidor
                 {
                     clientesConectados.Remove(cliente);
                 }
-                ActualizarListaClientes("Desconectado: " + cliente.Client.RemoteEndPoint.ToString());
+                ActualizarListaClientes("Cliente Desconectado: " + cliente.Client.RemoteEndPoint.ToString());
 
                 try
                 {
