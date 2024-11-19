@@ -122,5 +122,8 @@
   <ItemGroup>
     <None Include="Resources\send_check_icon_136237.png" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\send_check_icon_1362371.png" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

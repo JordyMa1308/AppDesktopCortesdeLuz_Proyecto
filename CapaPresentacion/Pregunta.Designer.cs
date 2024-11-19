@@ -46,14 +46,14 @@
             this.panel2.Controls.Add(this.cmbSubestacion);
             this.panel2.Location = new System.Drawing.Point(-1, -1);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(601, 319);
+            this.panel2.Size = new System.Drawing.Size(468, 273);
             this.panel2.TabIndex = 9;
             // 
             // panelRespuesta
             // 
             this.panelRespuesta.Controls.Add(this.label1);
             this.panelRespuesta.Controls.Add(this.lblHorario);
-            this.panelRespuesta.Location = new System.Drawing.Point(154, 107);
+            this.panelRespuesta.Location = new System.Drawing.Point(84, 99);
             this.panelRespuesta.Name = "panelRespuesta";
             this.panelRespuesta.Size = new System.Drawing.Size(263, 139);
             this.panelRespuesta.TabIndex = 4;
@@ -84,7 +84,7 @@
             // 
             this.lblSubestacion.AutoSize = true;
             this.lblSubestacion.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblSubestacion.Location = new System.Drawing.Point(35, 10);
+            this.lblSubestacion.Location = new System.Drawing.Point(64, 19);
             this.lblSubestacion.Name = "lblSubestacion";
             this.lblSubestacion.Size = new System.Drawing.Size(131, 24);
             this.lblSubestacion.TabIndex = 1;
@@ -92,10 +92,14 @@
             // 
             // cmbSubestacion
             // 
+            this.cmbSubestacion.BackColor = System.Drawing.Color.Thistle;
+            this.cmbSubestacion.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.cmbSubestacion.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cmbSubestacion.ForeColor = System.Drawing.Color.Black;
             this.cmbSubestacion.FormattingEnabled = true;
-            this.cmbSubestacion.Location = new System.Drawing.Point(39, 37);
+            this.cmbSubestacion.Location = new System.Drawing.Point(68, 46);
             this.cmbSubestacion.Name = "cmbSubestacion";
-            this.cmbSubestacion.Size = new System.Drawing.Size(308, 21);
+            this.cmbSubestacion.Size = new System.Drawing.Size(308, 24);
             this.cmbSubestacion.TabIndex = 0;
             this.cmbSubestacion.SelectedIndexChanged += new System.EventHandler(this.cmbSubestacion_SelectedIndexChanged);
             // 
@@ -103,7 +107,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(600, 318);
+            this.ClientSize = new System.Drawing.Size(468, 273);
             this.Controls.Add(this.panel2);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.Name = "Pregunta";

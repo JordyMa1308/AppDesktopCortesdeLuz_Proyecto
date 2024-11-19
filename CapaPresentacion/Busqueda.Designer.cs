@@ -45,30 +45,41 @@
             this.panel2.Controls.Add(this.lblSector);
             this.panel2.Location = new System.Drawing.Point(-1, -1);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(602, 319);
+            this.panel2.Size = new System.Drawing.Size(468, 273);
             this.panel2.TabIndex = 9;
             // 
             // btnConsultar
             // 
-            this.btnConsultar.Location = new System.Drawing.Point(290, 54);
+            this.btnConsultar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(38)))), ((int)(((byte)(107)))));
+            this.btnConsultar.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btnConsultar.FlatAppearance.BorderSize = 2;
+            this.btnConsultar.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(199)))), ((int)(((byte)(9)))));
+            this.btnConsultar.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(199)))), ((int)(((byte)(9)))));
+            this.btnConsultar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnConsultar.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnConsultar.ForeColor = System.Drawing.Color.White;
+            this.btnConsultar.Image = global::CapaPresentacion.Properties.Resources.send_check_icon_1362371;
+            this.btnConsultar.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnConsultar.Location = new System.Drawing.Point(294, 37);
             this.btnConsultar.Name = "btnConsultar";
-            this.btnConsultar.Size = new System.Drawing.Size(75, 23);
+            this.btnConsultar.Size = new System.Drawing.Size(108, 41);
             this.btnConsultar.TabIndex = 8;
             this.btnConsultar.Text = "Consultar";
-            this.btnConsultar.UseVisualStyleBackColor = true;
+            this.btnConsultar.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.btnConsultar.UseVisualStyleBackColor = false;
             this.btnConsultar.Click += new System.EventHandler(this.btnConsultar_Click);
             // 
             // lstSubestaciones
             // 
             this.lstSubestaciones.FormattingEnabled = true;
-            this.lstSubestaciones.Location = new System.Drawing.Point(168, 112);
+            this.lstSubestaciones.Location = new System.Drawing.Point(88, 95);
             this.lstSubestaciones.Name = "lstSubestaciones";
             this.lstSubestaciones.Size = new System.Drawing.Size(245, 160);
             this.lstSubestaciones.TabIndex = 5;
             // 
             // txtSector
             // 
-            this.txtSector.Location = new System.Drawing.Point(32, 54);
+            this.txtSector.Location = new System.Drawing.Point(37, 48);
             this.txtSector.Name = "txtSector";
             this.txtSector.Size = new System.Drawing.Size(234, 20);
             this.txtSector.TabIndex = 4;
@@ -78,7 +89,7 @@
             // 
             this.lblSector.AutoSize = true;
             this.lblSector.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblSector.Location = new System.Drawing.Point(28, 27);
+            this.lblSector.Location = new System.Drawing.Point(33, 21);
             this.lblSector.Name = "lblSector";
             this.lblSector.Size = new System.Drawing.Size(76, 24);
             this.lblSector.TabIndex = 1;
@@ -89,7 +100,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(600, 318);
+            this.ClientSize = new System.Drawing.Size(468, 273);
             this.Controls.Add(this.panel2);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.Name = "Busqueda";

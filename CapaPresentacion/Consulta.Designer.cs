@@ -45,17 +45,17 @@
             this.panel2.Controls.Add(this.cmbSubestacion);
             this.panel2.Location = new System.Drawing.Point(0, -1);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(601, 319);
+            this.panel2.Size = new System.Drawing.Size(468, 273);
             this.panel2.TabIndex = 5;
             // 
             // lblHorario
             // 
             this.lblHorario.AutoSize = true;
-            this.lblHorario.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblHorario.Font = new System.Drawing.Font("Microsoft Sans Serif", 20.25F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblHorario.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(38)))), ((int)(((byte)(107)))));
-            this.lblHorario.Location = new System.Drawing.Point(143, 210);
+            this.lblHorario.Location = new System.Drawing.Point(93, 194);
             this.lblHorario.Name = "lblHorario";
-            this.lblHorario.Size = new System.Drawing.Size(89, 25);
+            this.lblHorario.Size = new System.Drawing.Size(110, 31);
             this.lblHorario.TabIndex = 3;
             this.lblHorario.Text = "Horario";
             // 
@@ -81,10 +81,12 @@
             // 
             // cmbSubestacion
             // 
+            this.cmbSubestacion.BackColor = System.Drawing.Color.Thistle;
+            this.cmbSubestacion.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cmbSubestacion.FormattingEnabled = true;
             this.cmbSubestacion.Location = new System.Drawing.Point(39, 63);
             this.cmbSubestacion.Name = "cmbSubestacion";
-            this.cmbSubestacion.Size = new System.Drawing.Size(308, 21);
+            this.cmbSubestacion.Size = new System.Drawing.Size(308, 24);
             this.cmbSubestacion.TabIndex = 0;
             this.cmbSubestacion.SelectedIndexChanged += new System.EventHandler(this.comboBox1_SelectedIndexChanged);
             // 
@@ -92,7 +94,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(600, 318);
+            this.ClientSize = new System.Drawing.Size(468, 273);
             this.Controls.Add(this.panel2);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.Name = "Consulta";

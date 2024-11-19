@@ -38,6 +38,9 @@
             this.btnBusquedad = new System.Windows.Forms.Button();
             this.panelContenedor = new System.Windows.Forms.Panel();
             this.pbLogoEEQ = new System.Windows.Forms.PictureBox();
+            this.panel3 = new System.Windows.Forms.Panel();
+            this.panel4 = new System.Windows.Forms.Panel();
+            this.panel5 = new System.Windows.Forms.Panel();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.panel2.SuspendLayout();
@@ -151,26 +154,53 @@
             // 
             this.panelContenedor.BackColor = System.Drawing.Color.White;
             this.panelContenedor.Controls.Add(this.pbLogoEEQ);
-            this.panelContenedor.Location = new System.Drawing.Point(-1, 79);
+            this.panelContenedor.Location = new System.Drawing.Point(64, 82);
             this.panelContenedor.Name = "panelContenedor";
-            this.panelContenedor.Size = new System.Drawing.Size(600, 324);
+            this.panelContenedor.Size = new System.Drawing.Size(468, 273);
             this.panelContenedor.TabIndex = 2;
             // 
             // pbLogoEEQ
             // 
             this.pbLogoEEQ.Image = global::CapaPresentacion.Properties.Resources.fondo_EEQ;
-            this.pbLogoEEQ.Location = new System.Drawing.Point(73, 42);
+            this.pbLogoEEQ.Location = new System.Drawing.Point(48, 30);
             this.pbLogoEEQ.Name = "pbLogoEEQ";
-            this.pbLogoEEQ.Size = new System.Drawing.Size(450, 218);
+            this.pbLogoEEQ.Size = new System.Drawing.Size(363, 206);
             this.pbLogoEEQ.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pbLogoEEQ.TabIndex = 0;
             this.pbLogoEEQ.TabStop = false;
+            // 
+            // panel3
+            // 
+            this.panel3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(199)))), ((int)(((byte)(9)))));
+            this.panel3.Location = new System.Drawing.Point(-1, 353);
+            this.panel3.Name = "panel3";
+            this.panel3.Size = new System.Drawing.Size(600, 47);
+            this.panel3.TabIndex = 3;
+            // 
+            // panel4
+            // 
+            this.panel4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(199)))), ((int)(((byte)(9)))));
+            this.panel4.Location = new System.Drawing.Point(-1, 82);
+            this.panel4.Name = "panel4";
+            this.panel4.Size = new System.Drawing.Size(66, 273);
+            this.panel4.TabIndex = 4;
+            // 
+            // panel5
+            // 
+            this.panel5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(199)))), ((int)(((byte)(9)))));
+            this.panel5.Location = new System.Drawing.Point(529, 82);
+            this.panel5.Name = "panel5";
+            this.panel5.Size = new System.Drawing.Size(70, 273);
+            this.panel5.TabIndex = 5;
             // 
             // Principal
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(600, 400);
+            this.Controls.Add(this.panel5);
+            this.Controls.Add(this.panel4);
+            this.Controls.Add(this.panel3);
             this.Controls.Add(this.panelContenedor);
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.panel1);
@@ -200,6 +230,9 @@
         private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.Panel panelContenedor;
         private System.Windows.Forms.PictureBox pbLogoEEQ;
+        private System.Windows.Forms.Panel panel3;
+        private System.Windows.Forms.Panel panel4;
+        private System.Windows.Forms.Panel panel5;
     }
 }
 

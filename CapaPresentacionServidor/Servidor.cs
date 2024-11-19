@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Net;
 using System.Net.Sockets;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
 using System.Windows.Forms;
@@ -50,7 +51,7 @@ namespace CapaPresentacionServidor
                     }
 
                     // Actualizar el ListBox en el hilo principal
-                    ActualizarListaClientes(" Cliente Conectado: " + cliente.Client.RemoteEndPoint.ToString());
+                    ActualizarListaClientes(" Cliente Conectado: IP------" + cliente.Client.RemoteEndPoint.ToString());
 
                     Thread clienteHilo = new Thread(new ParameterizedThreadStart(ManejarCliente))
                     {
@@ -106,7 +107,7 @@ namespace CapaPresentacionServidor
                 {
                     clientesConectados.Remove(cliente);
                 }
-                ActualizarListaClientes("Cliente Desconectado: " + cliente.Client.RemoteEndPoint.ToString());
+                ActualizarListaClientes("Cliente Desconectado: IP----- " + cliente.Client.RemoteEndPoint.ToString());
 
                 try
                 {
@@ -119,20 +120,6 @@ namespace CapaPresentacionServidor
                 {
                     Console.WriteLine($"[Error al cerrar cliente] {ex.Message}");
                 }
-            }
-        }
-
-        public static Boolean EstaEnRango(TimeSpan hora, TimeSpan inicio, TimeSpan fin)
-        {
-            // Si el rango no cruza la medianoche
-            if (inicio <= fin)
-            {
-                return hora >= inicio && hora <= fin;
-            }
-            // Si el rango cruza la medianoche (por ejemplo, 22:00 - 02:00)
-            else
-            {
-                return hora >= inicio || hora <= fin;
             }
         }
 
@@ -244,6 +231,21 @@ namespace CapaPresentacionServidor
             {
                 lstClientes.Items.Add(mensaje); // Agrega el mensaje al ListBox
             }
+        }
+
+        private void pictureBox1_Click(object sender, EventArgs e)
+        {
+            Application.Exit();
+        }
+        [DllImport("user32.DLL", EntryPoint = "ReleaseCapture")]
+        private extern static void ReleaseCapture();
+
+        [DllImport("user32.DLL", EntryPoint = "SendMessage")]
+        private extern static void SendMessage(System.IntPtr hwnd, int wmsg, int wparam, int lparam);
+        private void panel1_MouseDown(object sender, MouseEventArgs e)
+        {
+            ReleaseCapture();
+            SendMessage(this.Handle, 0x112, 0xf012, 0);
         }
     }
 }
