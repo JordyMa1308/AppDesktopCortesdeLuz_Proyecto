@@ -118,23 +118,10 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
-  <data name="btnTengoLuz.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6
-        JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAACXBIWXMAATrzAAE68wEXCzLMAAAAB3RJ
-        TUUH5AkBECwGONmbywAAAUVJREFUWEft1b0rR1Ecx/HraWBQZDAZKEzMBoPYjOIv0C9KykYRBqPBgNUf
-        YDUZ5H8wWchjIaNIHt7vnLuoe6fj1C/3U686fc/33nNv995zsypV6i0NGMQcdrAfOLbmnD1/kjYs4gKf
-        +PrFmnP22Bs1jVjGG1zsA0+4DB5DzTl7VuEx0TKCB7jAPdYwjJ5gCCu4gz32eky0eEee+B0LFgpSgz32
-        blmIlV140iv0WihIH25g756FWJnBObyQVgsF8bHkjyrqBTShG2Vvt3PbcHEtIUl828dwiFe4+BnKHlW0
-        uOnMws8wv/NbTCFJRuFn6cIvOMI4kqQZB3BxNx83qug7YFn6cQ0v4BjtSJpJ5FvzuoXU8e/n4pq3kDoT
-        eA4cJ08LXFiO/2c60PkzTJ8BnOA0jJNnGv775Th5urCBzTCuUqUek2XfB6RRd8nTG4cAAAAASUVORK5C
-        YII=
-</value>
-  </data>
   <data name="pictureBox1.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAYAAABccqhmAAAAIGNIUk0AAHolAACAgwAA+f8AAIDpAAB1
-        MAAA6mAAADqYAAAXb5JfxUYAAAAJcEhZcwAAVFYAAFRWAWB8TFQAAAqnSURBVHhe7dTRctvGFgXR/P9P
+        MAAA6mAAADqYAAAXb5JfxUYAAAAJcEhZcwAAVFUAAFRVAc3FbTkAAAqnSURBVHhe7dTRctvGFgXR/P9P
         5yaO7StLTQoEgcYMprtqvRyK2OCL/vr777+TLAqPSdaAxyRrwOMLfkWfJTnex+jzl+Bxo4/R50mO9zn6
         m83wuMGj6G+THIOiv9sMj09sib6XZL+t0XefwuMTW6LvJdlva/Tdp/D4wJ7oOUm2eyX6/lN4BHui5yTZ
         bm/0LITHT96NnpnksSOi536Bx5+OjJ6f5Ksjo+f/AY8/HRk9P8lXR0bP/wMe/3FGtJPk/86Ktn6g49nR
@@ -181,6 +168,19 @@
         em6Sx46InvsFHj95J3peku+9Ez0P4RG8Gj0jyetejZ7xEB4f2Bp9N8nrXo2e8RQen9gSfS/JPluj734L
         j098F30nyfueRX+/CR43+hh9nuRYFP3dZnjc6GP0eZLjfYw+fwkek6wBj0nWgMcka8BjkjXgMcka8Jhk
         DXhMsoK///ofyoZpEJqxYHgAAAAASUVORK5CYII=
+</value>
+  </data>
+  <data name="btnTengoLuz.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6
+        JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAACXBIWXMAATrzAAE68wEXCzLMAAAAB3RJ
+        TUUH5AkBECwGONmbywAAAUVJREFUWEft1b0rR1Ecx/HraWBQZDAZKEzMBoPYjOIv0C9KykYRBqPBgNUf
+        YDUZ5H8wWchjIaNIHt7vnLuoe6fj1C/3U686fc/33nNv995zsypV6i0NGMQcdrAfOLbmnD1/kjYs4gKf
+        +PrFmnP22Bs1jVjGG1zsA0+4DB5DzTl7VuEx0TKCB7jAPdYwjJ5gCCu4gz32eky0eEee+B0LFgpSgz32
+        blmIlV140iv0WihIH25g756FWJnBObyQVgsF8bHkjyrqBTShG2Vvt3PbcHEtIUl828dwiFe4+BnKHlW0
+        uOnMws8wv/NbTCFJRuFn6cIvOMI4kqQZB3BxNx83qug7YFn6cQ0v4BjtSJpJ5FvzuoXU8e/n4pq3kDoT
+        eA4cJ08LXFiO/2c60PkzTJ8BnOA0jJNnGv775Th5urCBzTCuUqUek2XfB6RRd8nTG4cAAAAASUVORK5C
+        YII=
 </value>
   </data>
 </root>

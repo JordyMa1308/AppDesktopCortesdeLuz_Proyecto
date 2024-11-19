@@ -110,5 +110,15 @@ namespace CapaPresentacion
                 MessageBox.Show($"Error al cerrar la conexión: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+
+        private void txtSector_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblSector_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

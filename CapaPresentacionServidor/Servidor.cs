@@ -196,22 +196,31 @@ namespace CapaPresentacionServidor
                         return datos.ToString().TrimEnd(';');
                     }
                 }
-                else if (mensaje.StartsWith("idPregunta"))
+                else if(mensaje.StartsWith("Pregunta"))
                 {
                     string subestacionId = mensaje.Split(':')[1];
                     ESubestacion sub = new ESubestacion { Id = int.Parse(subestacionId) };
-                    TimeSpan horaActual = DateTime.Now.TimeOfDay;
+                    
                     CNCorte corte = new CNCorte();
                     List<ECorte> cortes = corte.MostrarCorte(sub);
-
-                    if (EstaEnRango(horaActual, cortes[0].HorarioInicio, cortes[0].HorarioFin))
+                    TimeSpan horaActual = DateTime.Now.TimeOfDay;
+                    if (cortes.Count > 0)
                     {
-                        return "Si";
+                        if (horaActual <= cortes[0].HorarioFin && horaActual >= cortes[0].HorarioInicio)
+                        {
+                            return "N";
+                        }
+                        else
+                        {
+                            return "S";
+                        }
                     }
                     else
                     {
-                        return "No";
+                        return "No se encontraron cortes para esta subestación.";
                     }
+
+                    
                 }
                 else
                 {

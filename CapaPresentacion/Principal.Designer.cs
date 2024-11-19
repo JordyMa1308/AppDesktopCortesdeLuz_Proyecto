@@ -30,19 +30,19 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Principal));
             this.panel1 = new System.Windows.Forms.Panel();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.label1 = new System.Windows.Forms.Label();
             this.panel2 = new System.Windows.Forms.Panel();
-            this.panelContenedor = new System.Windows.Forms.Panel();
-            this.pbLogoEEQ = new System.Windows.Forms.PictureBox();
             this.btnTengoLuz = new System.Windows.Forms.Button();
             this.btnConsulta = new System.Windows.Forms.Button();
             this.btnBusquedad = new System.Windows.Forms.Button();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.panelContenedor = new System.Windows.Forms.Panel();
+            this.pbLogoEEQ = new System.Windows.Forms.PictureBox();
             this.panel1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.panel2.SuspendLayout();
             this.panelContenedor.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pbLogoEEQ)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
             // panel1
@@ -55,6 +55,18 @@
             this.panel1.Size = new System.Drawing.Size(600, 30);
             this.panel1.TabIndex = 0;
             this.panel1.MouseDown += new System.Windows.Forms.MouseEventHandler(this.panel1_MouseDown);
+            // 
+            // pictureBox1
+            // 
+            this.pictureBox1.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
+            this.pictureBox1.Location = new System.Drawing.Point(556, 5);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(22, 22);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox1.TabIndex = 1;
+            this.pictureBox1.TabStop = false;
+            this.pictureBox1.Click += new System.EventHandler(this.pictureBox1_Click);
             // 
             // label1
             // 
@@ -77,25 +89,6 @@
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(600, 52);
             this.panel2.TabIndex = 1;
-            // 
-            // panelContenedor
-            // 
-            this.panelContenedor.BackColor = System.Drawing.Color.White;
-            this.panelContenedor.Controls.Add(this.pbLogoEEQ);
-            this.panelContenedor.Location = new System.Drawing.Point(-1, 79);
-            this.panelContenedor.Name = "panelContenedor";
-            this.panelContenedor.Size = new System.Drawing.Size(600, 324);
-            this.panelContenedor.TabIndex = 2;
-            // 
-            // pbLogoEEQ
-            // 
-            this.pbLogoEEQ.Image = global::CapaPresentacion.Properties.Resources.fondo_EEQ;
-            this.pbLogoEEQ.Location = new System.Drawing.Point(61, 29);
-            this.pbLogoEEQ.Name = "pbLogoEEQ";
-            this.pbLogoEEQ.Size = new System.Drawing.Size(462, 231);
-            this.pbLogoEEQ.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pbLogoEEQ.TabIndex = 0;
-            this.pbLogoEEQ.TabStop = false;
             // 
             // btnTengoLuz
             // 
@@ -154,17 +147,24 @@
             this.btnBusquedad.UseVisualStyleBackColor = true;
             this.btnBusquedad.Click += new System.EventHandler(this.btnBusquedad_Click);
             // 
-            // pictureBox1
+            // panelContenedor
             // 
-            this.pictureBox1.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
-            this.pictureBox1.Location = new System.Drawing.Point(556, 5);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(22, 22);
-            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox1.TabIndex = 1;
-            this.pictureBox1.TabStop = false;
-            this.pictureBox1.Click += new System.EventHandler(this.pictureBox1_Click);
+            this.panelContenedor.BackColor = System.Drawing.Color.White;
+            this.panelContenedor.Controls.Add(this.pbLogoEEQ);
+            this.panelContenedor.Location = new System.Drawing.Point(-1, 79);
+            this.panelContenedor.Name = "panelContenedor";
+            this.panelContenedor.Size = new System.Drawing.Size(600, 324);
+            this.panelContenedor.TabIndex = 2;
+            // 
+            // pbLogoEEQ
+            // 
+            this.pbLogoEEQ.Image = global::CapaPresentacion.Properties.Resources.fondo_EEQ;
+            this.pbLogoEEQ.Location = new System.Drawing.Point(73, 42);
+            this.pbLogoEEQ.Name = "pbLogoEEQ";
+            this.pbLogoEEQ.Size = new System.Drawing.Size(450, 218);
+            this.pbLogoEEQ.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pbLogoEEQ.TabIndex = 0;
+            this.pbLogoEEQ.TabStop = false;
             // 
             // Principal
             // 
@@ -181,10 +181,10 @@
             this.MouseDown += new System.Windows.Forms.MouseEventHandler(this.Principal_MouseDown);
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.panel2.ResumeLayout(false);
             this.panelContenedor.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.pbLogoEEQ)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
 
         }

@@ -59,10 +59,10 @@ namespace CapaPresentacion
                     int subestacion = cmbSubestacion.SelectedIndex + 1;
 
                     // Consultar el horario de la subestación seleccionada
-                    string mensaje = "idPregunta:" + subestacion.ToString();
+                    string mensaje = "Pregunta:" + subestacion.ToString();
                     string respuesta = EnviarMensaje(mensaje);
                     panelRespuesta.Visible = true;
-                    if (respuesta == "Si")
+                    if (respuesta == "S")
                     {
                         
                         lblHorario.Text = "Si";
