@@ -15,6 +15,9 @@ namespace CapaPresentacionServidor
         private TcpListener servidor;
         private bool ejecutando = true;
 
+        // Lista para rastrear clientes conectados
+        private List<TcpClient> clientesConectados = new List<TcpClient>();
+
         public Servidor()
         {
             InitializeComponent();
@@ -41,6 +44,14 @@ namespace CapaPresentacionServidor
                 {
                     // Acepta conexiones entrantes
                     TcpClient cliente = servidor.AcceptTcpClient();
+                    lock (clientesConectados)
+                    {
+                        clientesConectados.Add(cliente); // Agregar cliente a la lista
+                    }
+
+                    // Actualizar el ListBox en el hilo principal
+                    ActualizarListaClientes("Conectado: " + cliente.Client.RemoteEndPoint.ToString());
+
                     Thread clienteHilo = new Thread(new ParameterizedThreadStart(ManejarCliente))
                     {
                         IsBackground = true
@@ -63,7 +74,7 @@ namespace CapaPresentacionServidor
             servidor.Stop();
         }
 
-        private static void ManejarCliente(object clienteObj)
+        private void ManejarCliente(object clienteObj)
         {
             TcpClient cliente = (TcpClient)clienteObj;
             NetworkStream stream = cliente.GetStream();
@@ -90,6 +101,13 @@ namespace CapaPresentacionServidor
             }
             finally
             {
+                // Eliminar cliente de la lista y actualizar ListBox
+                lock (clientesConectados)
+                {
+                    clientesConectados.Remove(cliente);
+                }
+                ActualizarListaClientes("Desconectado: " + cliente.Client.RemoteEndPoint.ToString());
+
                 try
                 {
                     if (stream != null)
@@ -103,6 +121,7 @@ namespace CapaPresentacionServidor
                 }
             }
         }
+
         public static Boolean EstaEnRango(TimeSpan hora, TimeSpan inicio, TimeSpan fin)
         {
             // Si el rango no cruza la medianoche
@@ -116,6 +135,7 @@ namespace CapaPresentacionServidor
                 return hora >= inicio || hora <= fin;
             }
         }
+
         private static string ProcesarMensaje(string mensaje)
         {
             try
@@ -158,7 +178,7 @@ namespace CapaPresentacionServidor
                     ESector eSector = new ESector { Nombre = sector };
 
                     List<ESubestacion> subestaciones = cNSubestacion.subestacionxSector(eSector);
-                    if(subestaciones.Count == 0)
+                    if (subestaciones.Count == 0)
                     {
                         return "No hay subestaciones con este sector.";
                     }
@@ -175,7 +195,6 @@ namespace CapaPresentacionServidor
 
                         return datos.ToString().TrimEnd(';');
                     }
-                    
                 }
                 else if (mensaje.StartsWith("idPregunta"))
                 {
@@ -193,8 +212,6 @@ namespace CapaPresentacionServidor
                     {
                         return "No";
                     }
-                    
-                    
                 }
                 else
                 {
@@ -206,7 +223,19 @@ namespace CapaPresentacionServidor
                 return $"Error al procesar mensaje: {ex.Message}";
             }
         }
-        
+
+        // Método para actualizar el ListBox desde hilos secundarios
+        private void ActualizarListaClientes(string mensaje)
+        {
+            if (InvokeRequired)
+            {
+                Invoke(new Action(() => ActualizarListaClientes(mensaje)));
+            }
+            else
+            {
+                lstClientes.Items.Add(mensaje); // Agrega el mensaje al ListBox
+            }
+        }
     }
 }
 
