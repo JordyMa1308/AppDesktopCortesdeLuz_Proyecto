@@ -43,7 +43,6 @@
   <ItemGroup>
     <Compile Include="CNCorte.cs" />
     <Compile Include="CNSubestacion.cs" />
-    <Compile Include="CNSector.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
