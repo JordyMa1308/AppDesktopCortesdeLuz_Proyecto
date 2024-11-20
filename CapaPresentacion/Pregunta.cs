@@ -40,6 +40,7 @@ namespace CapaPresentacion
                 {
                     if (!string.IsNullOrWhiteSpace(subestacion))
                     {
+                        //Agregar subestaciones al ComboBox
                         cmbSubestacion.Items.Add(subestacion);
                     }
                 }

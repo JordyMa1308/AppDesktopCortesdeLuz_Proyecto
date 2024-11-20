@@ -19,6 +19,7 @@ namespace CapaPresentacion
         {
             try
             {
+                // Conectar con el servidor
                 cliente = new TcpClient("127.0.0.1", 9999);
                 stream = cliente.GetStream();
             }
@@ -59,36 +60,45 @@ namespace CapaPresentacion
 
         private void btnConsultar_Click(object sender, EventArgs e)
         {
-            try
+            if (txtSector.Text != string.Empty)
             {
-                string sector = txtSector.Text.Trim();
-                // Construir el mensaje a enviar al servidor
-                string mensaje = "Sector:" + sector;
-
-                // Enviar el mensaje al servidor y recibir la respuesta
-                string respuesta = EnviarMensaje(mensaje);
-
-                // Procesar la respuesta y cargar las subestaciones en la lista
-                if (!string.IsNullOrWhiteSpace(respuesta))
+                try
                 {
-                    string[] subestaciones = respuesta.Split(';');
+                    // Obtener el sector ingresado por el usuario
+                    string sector = txtSector.Text.Trim();
+                    // Construir el mensaje a enviar al servidor
+                    string mensaje = "Sector:" + sector;
 
-                    lstSubestaciones.Items.Clear();
-                    foreach (string subestacion in subestaciones)
+                    // Enviar el mensaje al servidor y recibir la respuesta
+                    string respuesta = EnviarMensaje(mensaje);
+
+                    // Procesar la respuesta y cargar las subestaciones en la lista
+                    if (!string.IsNullOrWhiteSpace(respuesta) && !(respuesta== "No hay subestaciones con este sector."))
                     {
-                        
-                        lstSubestaciones.Items.Add(subestacion);
+                        string[] subestaciones = respuesta.Split(';');
+
+                        lstSubestaciones.Items.Clear();
+                        foreach (string subestacion in subestaciones)
+                        {
+
+                            lstSubestaciones.Items.Add(subestacion);
+                        }
+                    }
+                    else
+                    {
+                        MessageBox.Show("No se encontraron subestaciones para el sector especificado.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     }
                 }
-                else
+                catch (Exception ex)
                 {
-                    MessageBox.Show("No se encontraron subestaciones para el sector especificado.", "Información", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show($"Error al consultar subestación: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
-            catch (Exception ex)
+            else
             {
-                MessageBox.Show($"Error al consultar subestación: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Debe ingresar un sector para realizar la búsqueda.", "Información", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+            
         }
 
         private void Busqueda_FormClosing(object sender, FormClosingEventArgs e)

@@ -47,12 +47,12 @@ namespace CapaPresentacionServidor
                     TcpClient cliente = servidor.AcceptTcpClient();
                     lock (clientesConectados)
                     {
-                        clientesConectados.Add(cliente); // Agregar cliente a la lista
+                        clientesConectados.Add(cliente); // Agregar cliente a la lista para colocarlos en el listbox
                     }
 
                     // Actualizar el ListBox en el hilo principal
                     ActualizarListaClientes(" Cliente Conectado: IP------" + cliente.Client.RemoteEndPoint.ToString());
-
+                    // Iniciar un hilo para manejar al cliente
                     Thread clienteHilo = new Thread(new ParameterizedThreadStart(ManejarCliente))
                     {
                         IsBackground = true
@@ -77,6 +77,7 @@ namespace CapaPresentacionServidor
 
         private void ManejarCliente(object clienteObj)
         {
+            // Convertir el objeto a TcpClient para poder usarlo en el hilo actual
             TcpClient cliente = (TcpClient)clienteObj;
             NetworkStream stream = cliente.GetStream();
 
@@ -84,10 +85,12 @@ namespace CapaPresentacionServidor
             {
                 while (true)
                 {
+                    // Leer datos del cliente
                     byte[] buffer = new byte[1024];
                     int bytesRecibidos = stream.Read(buffer, 0, buffer.Length);
                     if (bytesRecibidos > 0)
                     {
+                        // Procesar mensaje y enviar respuesta
                         string mensaje = Encoding.UTF8.GetString(buffer, 0, bytesRecibidos);
                         string respuesta = ProcesarMensaje(mensaje);
 
@@ -111,6 +114,7 @@ namespace CapaPresentacionServidor
 
                 try
                 {
+                    // Cerrar el stream y el cliente
                     if (stream != null)
                         stream.Close();
                     if (cliente != null)
@@ -128,7 +132,7 @@ namespace CapaPresentacionServidor
             try
             {
                 CNSubestacion cNSubestacion = new CNSubestacion();
-
+                // Procesar el mensaje y devolver una respuesta
                 if (mensaje == "GET_SUBESTACIONES")
                 {
                     List<ESubestacion> subestaciones = cNSubestacion.mostrarSubestaciones();
@@ -142,6 +146,7 @@ namespace CapaPresentacionServidor
                     }
                     return datos.ToString().TrimEnd(';');
                 }
+                // en este apartado recibimos el id de la subestacion y devolvemos el horario de corte
                 else if (mensaje.StartsWith("id"))
                 {
                     string subestacionId = mensaje.Split(':')[1];
@@ -159,6 +164,7 @@ namespace CapaPresentacionServidor
                         return "No se encontraron cortes para esta subestación.";
                     }
                 }
+                // en este apartado recibimos el sector y devolvemos las subestaciones que tienen coincidencias con ese sector
                 else if (mensaje.StartsWith("Sector"))
                 {
                     string sector = mensaje.Substring(mensaje.IndexOf(':') + 1).Trim();
@@ -183,7 +189,8 @@ namespace CapaPresentacionServidor
                         return datos.ToString().TrimEnd(';');
                     }
                 }
-                else if(mensaje.StartsWith("Pregunta"))
+                //recibimos el id de la subestacion y devolvemos el estado de la subestacion, es decir, si esa estacion tiene luz o no
+                else if (mensaje.StartsWith("Pregunta"))
                 {
                     string subestacionId = mensaje.Split(':')[1];
                     ESubestacion sub = new ESubestacion { Id = int.Parse(subestacionId) };
@@ -193,6 +200,7 @@ namespace CapaPresentacionServidor
                     TimeSpan horaActual = DateTime.Now.TimeOfDay;
                     if (cortes.Count > 0)
                     {
+                        //si la hora actual esta entre el horario de inicio y fin de corte, entonces la subestacion no tiene luz
                         if (horaActual <= cortes[0].HorarioFin && horaActual >= cortes[0].HorarioInicio)
                         {
                             return "N";
@@ -208,6 +216,31 @@ namespace CapaPresentacionServidor
                     }
 
                     
+                }
+                //recibimos el parametro de busqueda para obtener las subestaciones que coincidan con ese parametro
+                else if (mensaje.StartsWith("Nombre"))
+                {
+                    string mensajeCliente = mensaje.Split(':')[1];
+
+                    CNSubestacion subestacion = new CNSubestacion();
+                    List<ESubestacion> subestaciones = subestacion.subestacionesxNombre(mensajeCliente);
+                    string mensajeAEnviar ="";
+                    foreach(var  sub in subestaciones)
+                    {
+                        mensajeAEnviar += (sub.Id + "," + sub.Nombre + ";");
+                        
+                    }
+                    if (mensajeAEnviar == "")
+                    {
+                        return "No existe la subestacion";
+                    }
+                    else
+                    {
+                        return mensajeAEnviar;
+                    }
+
+
+
                 }
                 else
                 {
@@ -237,6 +270,8 @@ namespace CapaPresentacionServidor
         {
             Application.Exit();
         }
+
+        //este codigo utilizamos para poder mover la ventana en la pantalla
         [DllImport("user32.DLL", EntryPoint = "ReleaseCapture")]
         private extern static void ReleaseCapture();
 

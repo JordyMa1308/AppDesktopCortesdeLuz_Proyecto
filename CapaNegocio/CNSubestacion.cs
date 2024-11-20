@@ -27,5 +27,13 @@ namespace CapaNegocio
             listaEstaciones = dalSubestacion.SubestacionesxSector(sector);
             return listaEstaciones;
         }
+        public List<ESubestacion> subestacionesxNombre(string nombre)
+        {
+            List<ESubestacion> listaEstaciones = new List<ESubestacion>();
+            DALSubestacion dalSubestacion = new DALSubestacion();
+
+            listaEstaciones = dalSubestacion.SubestacionesxNombre( nombre);
+            return listaEstaciones;
+        }
     }
 }
